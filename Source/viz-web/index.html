@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dijkstra Maze Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Dijkstra Maze Visualizer</h1>
+            <p class="subtitle">Trực quan hóa thuật toán Dijkstra tìm đường ngắn nhất</p>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="controls">
+            <div class="control-group">
+                <button id="btn-generate" class="btn btn-primary">
+                    <span class="btn-icon">&#x1F3AE;</span> Generate
+                </button>
+                <button id="btn-load" class="btn btn-secondary">
+                    <span class="btn-icon">&#x1F4C1;</span> Load
+                </button>
+                <input type="file" id="file-input" accept=".txt" hidden>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="control-group">
+                <div class="size-control">
+                    <label>Size</label>
+                    <input type="number" id="maze-size" value="21" min="5" max="51" step="2">
+                </div>
+                <div class="size-control">
+                    <label>Speed</label>
+                    <input type="range" id="anim-speed" min="1" max="100" value="50">
+                    <span id="speed-label">50</span>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="control-group">
+                <button id="btn-run" class="btn btn-success">
+                    <span class="btn-icon">&#x25B6;</span> Run
+                </button>
+                <button id="btn-animate" class="btn btn-warning">
+                    <span class="btn-icon">&#x1F3AC;</span> Animate
+                </button>
+                <button id="btn-reset" class="btn btn-danger">
+                    <span class="btn-icon">&#x1F504;</span> Reset
+                </button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="control-group">
+                <button id="btn-random-se" class="btn btn-info">
+                    <span class="btn-icon">&#x1F3B2;</span> Random S/E
+                </button>
+                <label class="toggle-label" title="Cho phép di chuyển chéo (8 hướng)">
+                    <input type="checkbox" id="diagonal-mode">
+                    <div class="toggle-wrapper" id="diagonal-toggle">
+                        <div class="toggle-knob"></div>
+                    </div>
+                    <span>Diagonal</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item"><span class="legend-color wall"></span> Wall</div>
+            <div class="legend-item"><span class="legend-color floor"></span> Floor</div>
+            <div class="legend-item"><span class="legend-color weighted"></span> Weight</div>
+            <div class="legend-item"><span class="legend-color visited"></span> Visited</div>
+            <div class="legend-item"><span class="legend-color path"></span> Shortest</div>
+            <div class="legend-item"><span class="legend-color start"></span> Start</div>
+            <div class="legend-item"><span class="legend-color goal"></span> Goal</div>
+        </div>
+
+        <!-- Maze Canvas -->
+        <div class="canvas-container" id="canvas-container">
+            <canvas id="maze-canvas"></canvas>
+            <div id="empty-state" class="empty-state">
+                <span class="empty-icon">&#x1F6E1;&#xFE0F;</span>
+                <p>Click <strong>Generate</strong> to create a maze or <strong>Load</strong> a file</p>
+            </div>
+        </div>
+
+        <!-- Stats Panel -->
+        <div class="stats-panel" id="stats-panel">
+            <div class="stat-item" id="stat-reachable-item">
+                <span class="stat-label">Result</span>
+                <span class="stat-value" id="stat-reachable">--</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Cost</span>
+                <span class="stat-value" id="stat-cost">--</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Moves</span>
+                <span class="stat-value" id="stat-moves">--</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Visited</span>
+                <span class="stat-value" id="stat-visited">--</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Time</span>
+                <span class="stat-value" id="stat-time">--</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Size</span>
+                <span class="stat-value" id="stat-size">--</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            LTDT 26-27 HCMUE &mdash; Dijkstra Shortest Path Visualization
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
