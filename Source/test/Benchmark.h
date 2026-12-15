@@ -1,8 +1,10 @@
+
 #pragma once
 
 namespace testing {
 
-    // Chay benchmark Dijkstra tren cac me cung co kich thuoc khac nhau.
-    void runDijkstraBenchmark();
+    // Chay benchmark Dijkstra.
+    // Tra ve 0 neu thanh cong, 1 neu co loi.
+    int runDijkstraBenchmark();
 
 } // namespace testing
