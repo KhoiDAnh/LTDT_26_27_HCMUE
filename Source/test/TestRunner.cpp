@@ -199,6 +199,7 @@ namespace testing {
             }
         }
 
+
         // E07: Weighted smoke maze from C_Notes.txt
         {
             Maze maze;
@@ -213,28 +214,78 @@ namespace testing {
 
             if (!loaded) {
                 std::cout << "[FAIL] E07 - Weighted smoke maze: "
-                          << err << '\n';
+                    << err << '\n';
                 ++failed;
             }
             else {
                 graph::Graph g = graph::Graph::fromMaze(maze);
 
-                auto result = dijkstra::findShortestPath(
+                const std::vector<int> expectedPath = {
+                    0, 5, 10, 11, 12, 13, 14, 9, 4
+                };
+
+                const std::vector<int> expectedVisitOrder = {
+                    0, 1, 5, 10, 11, 12, 13, 14, 9, 4
+                };
+
+                std::vector<int> expectedFullVisitOrder =
+                    expectedVisitOrder;
+
+                expectedFullVisitOrder.push_back(3);
+                expectedFullVisitOrder.push_back(2);
+
+                auto first = dijkstra::findShortestPath(
                     g,
                     g.startVertex(),
-                    { g.endVertex() }
+                    { g.endVertex() },
+                    dijkstra::StopMode::StopAtFirstTarget
                 );
 
-                if (!checkResult(
-                    "E07 - Weighted smoke maze",
-                    result,
-                    8,
-                    { 0, 5, 10, 11, 12, 13, 14, 9, 4 }
-                )) {
+                auto full = dijkstra::findShortestPath(
+                    g,
+                    g.startVertex(),
+                    { g.endVertex() },
+                    dijkstra::StopMode::RunToEnd
+                );
+
+                bool passed =
+                    first.reachable &&
+                    first.totalCost == 8 &&
+                    first.path == expectedPath &&
+                    first.nodesExpanded == 10 &&
+                    first.visitOrder == expectedVisitOrder &&
+
+                    full.reachable &&
+                    full.totalCost == 8 &&
+                    full.path == expectedPath &&
+                    full.nodesExpanded == 12 &&
+                    full.visitOrder == expectedFullVisitOrder;
+
+                if (passed) {
+                    std::cout << "[PASS] E07 - Weighted smoke maze\n";
+                }
+                else {
+                    std::cout << "[FAIL] E07 - Weighted smoke maze\n";
+
+                    std::cout << "  StopAtFirstTarget:\n";
+                    std::cout << "    Cost: " << first.totalCost
+                        << " (expected 8)\n";
+                    std::cout << "    Nodes expanded: "
+                        << first.nodesExpanded
+                        << " (expected 10)\n";
+
+                    std::cout << "  RunToEnd:\n";
+                    std::cout << "    Cost: " << full.totalCost
+                        << " (expected 8)\n";
+                    std::cout << "    Nodes expanded: "
+                        << full.nodesExpanded
+                        << " (expected 12)\n";
+
                     ++failed;
                 }
             }
         }
+
         // E08: Start equals exit
         {
             graph::Graph g(3);

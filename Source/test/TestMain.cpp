@@ -1,3 +1,4 @@
+
 #include "Benchmark.h"
 #include "TestRunner.h"
 #include "DifferentialTest.h"
@@ -8,14 +9,18 @@ int main()
 {
     std::cout << "Starting Dijkstra tests...\n";
 
-    const int fixedFailed = testing::runDijkstraTests();
+    const int fixedFailed =
+        testing::runDijkstraTests();
 
-    const int differentialFailed = testing::runDifferentialTests();
+    const int differentialFailed =
+        testing::runDifferentialTests();
 
-    const int totalFailed = fixedFailed + differentialFailed;
+    // Chay benchmark va nhan ket qua.
+    const int benchmarkFailed =
+        testing::runDijkstraBenchmark();
 
-    // Chay benchmark sau khi kiem thu.
-    testing::runDijkstraBenchmark();
+    const int totalFailed =
+        fixedFailed + differentialFailed + benchmarkFailed;
 
     if (totalFailed == 0)
     {
@@ -24,7 +29,14 @@ int main()
     }
 
     std::cout << "\nSome tests failed!\n";
-    std::cout << "Total failed: " << totalFailed << '\n';
+    std::cout << "Fixed tests failed: "
+        << fixedFailed << '\n';
+    std::cout << "Differential tests failed: "
+        << differentialFailed << '\n';
+    std::cout << "Benchmark issues: "
+        << benchmarkFailed << '\n';
+    std::cout << "Total failed: "
+        << totalFailed << '\n';
 
     return 1;
 }
